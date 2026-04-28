@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "home": "Головна",
+    "products": "Товари",
+    "cart": "Кошик",
+    "myOrders": "Мої замовлення",
+    "adminPanel": "Панель адміна",
+    "login": "Вхід",
+    "register": "Реєстрація",
+    "logout": "Вийти",
+    "profile": "Профіль"
+  },
+  "auth": {
+    "login": "Вхід",
+    "register": "Реєстрація",
+    "email": "Email",
+    "password": "Пароль",
+    "firstName": "Ім'я",
+    "lastName": "Прізвище",
+    "loginBtn": "Увійти",
+    "registerBtn": "Зареєструватися",
+    "noAccount": "Немає акаунту?",
+    "haveAccount": "Вже є акаунт?",
+    "adminHint": "Зареєструйтесь з роллю 'admin' для доступу до панелі адміна"
+  },
+  "products": {
+    "title": "Товари",
+    "search": "Пошук товарів...",
+    "category": "Категорія",
+    "allCategories": "Всі категорії",
+    "addToCart": "Додати в кошик",
+    "price": "Ціна",
+    "stock": "В наявності",
+    "noProducts": "Товарів не знайдено",
+    "addProduct": "Додати товар",
+    "editProduct": "Редагувати товар",
+    "deleteProduct": "Видалити",
+    "productName": "Назва товару",
+    "description": "Опис",
+    "imageUrl": "URL зображення",
+    "save": "Зберегти",
+    "cancel": "Скасувати"
+  },
+  "cart": {
+    "title": "Кошик",
+    "empty": "Кошик порожній",
+    "quantity": "Кількість",
+    "total": "Всього",
+    "placeOrder": "Оформити замовлення",
+    "remove": "Видалити",
+    "orderPlaced": "Замовлення успішно оформлено!",
+    "continueShopping": "Продовжити покупки"
+  },
+  "orders": {
+    "title": "Мої замовлення",
+    "allOrders": "Всі замовлення",
+    "orderId": "ID замовлення",
+    "status": "Статус",
+    "total": "Сума",
+    "date": "Дата",
+    "items": "Товари",
+    "noOrders": "Замовлень ще немає",
+    "updateStatus": "Оновити статус",
+    "pending": "Очікується",
+    "paid": "Оплачено",
+    "shipped": "Відправлено",
+    "cancelled": "Скасовано",
+    "pay": "Сплатити",
+    "paySuccess": "Оплата успішна!"
+  },
+  "profile": {
+    "title": "Мій профіль",
+    "firstName": "Ім'я",
+    "lastName": "Прізвище",
+    "phone": "Телефон",
+    "address": "Адреса",
+    "saved": "Профіль збережено!"
+  },
+  "admin": {
+    "products": "Управління товарами",
+    "orders": "Управління замовленнями",
+    "addCategory": "Додати категорію",
+    "categoryName": "Назва категорії"
+  },
+  "common": {
+    "loading": "Завантаження...",
+    "error": "Виникла помилка",
+    "save": "Зберегти",
+    "saving": "Збереження...",
+    "cancel": "Скасувати",
+    "delete": "Видалити",
+    "edit": "Редагувати",
+    "confirm": "Ви впевнені?"
+  }
+}

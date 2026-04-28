@@ -1,0 +1,197 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: shop_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shopuser
+      POSTGRES_PASSWORD: shoppassword
+      POSTGRES_DB: shopdb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - shop_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopuser -d shopdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: shop_rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: shopuser
+      RABBITMQ_DEFAULT_PASS: shoppassword
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - shop_network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: shop_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - shop_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: shop_auth
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql://shopuser:shoppassword@postgres:5432/authdb
+      - JWT_SECRET=supersecretjwtkey_change_in_production
+      - RABBITMQ_URL=amqp://shopuser:shoppassword@rabbitmq:5672
+      - PORT=3001
+      - NODE_ENV=production
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - shop_network
+
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile
+    container_name: shop_user
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql://shopuser:shoppassword@postgres:5432/userdb
+      - JWT_SECRET=supersecretjwtkey_change_in_production
+      - PORT=3002
+      - NODE_ENV=production
+    ports:
+      - "3002:3002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - shop_network
+
+  product-service:
+    build:
+      context: ./product-service
+      dockerfile: Dockerfile
+    container_name: shop_product
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql://shopuser:shoppassword@postgres:5432/productdb
+      - JWT_SECRET=supersecretjwtkey_change_in_production
+      - REDIS_URL=redis://redis:6379
+      - PORT=3003
+      - NODE_ENV=production
+    ports:
+      - "3003:3003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - shop_network
+
+  order-service:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    container_name: shop_order
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql://shopuser:shoppassword@postgres:5432/orderdb
+      - JWT_SECRET=supersecretjwtkey_change_in_production
+      - RABBITMQ_URL=amqp://shopuser:shoppassword@rabbitmq:5672
+      - PRODUCT_SERVICE_URL=http://product-service:3003
+      - PORT=3004
+      - NODE_ENV=production
+    ports:
+      - "3004:3004"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - shop_network
+
+  notification-service:
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile
+    container_name: shop_notification
+    restart: unless-stopped
+    environment:
+      - RABBITMQ_URL=amqp://shopuser:shoppassword@rabbitmq:5672
+      - PORT=3005
+      - NODE_ENV=production
+    ports:
+      - "3005:3005"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - shop_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:8080
+    container_name: shop_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - shop_network
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: shop_gateway
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - auth-service
+      - user-service
+      - product-service
+      - order-service
+    networks:
+      - shop_network
+
+networks:
+  shop_network:
+    driver: bridge
+
+volumes:
+  postgres_data:

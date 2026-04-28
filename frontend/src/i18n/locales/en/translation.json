@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "cart": "Cart",
+    "myOrders": "My Orders",
+    "adminPanel": "Admin Panel",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "profile": "Profile"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "loginBtn": "Sign In",
+    "registerBtn": "Sign Up",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "adminHint": "Register with role 'admin' to access admin panel"
+  },
+  "products": {
+    "title": "Products",
+    "search": "Search products...",
+    "category": "Category",
+    "allCategories": "All Categories",
+    "addToCart": "Add to Cart",
+    "price": "Price",
+    "stock": "In Stock",
+    "noProducts": "No products found",
+    "addProduct": "Add Product",
+    "editProduct": "Edit Product",
+    "deleteProduct": "Delete",
+    "productName": "Product Name",
+    "description": "Description",
+    "imageUrl": "Image URL",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "quantity": "Quantity",
+    "total": "Total",
+    "placeOrder": "Place Order",
+    "remove": "Remove",
+    "orderPlaced": "Order placed successfully!",
+    "continueShopping": "Continue Shopping"
+  },
+  "orders": {
+    "title": "My Orders",
+    "allOrders": "All Orders",
+    "orderId": "Order ID",
+    "status": "Status",
+    "total": "Total",
+    "date": "Date",
+    "items": "Items",
+    "noOrders": "No orders yet",
+    "updateStatus": "Update Status",
+    "pending": "Pending",
+    "paid": "Paid",
+    "shipped": "Shipped",
+    "cancelled": "Cancelled",
+    "pay": "Pay Now",
+    "paySuccess": "Payment successful!"
+  },
+  "profile": {
+    "title": "My Profile",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phone": "Phone",
+    "address": "Address",
+    "saved": "Profile saved!"
+  },
+  "admin": {
+    "products": "Manage Products",
+    "orders": "Manage Orders",
+    "addCategory": "Add Category",
+    "categoryName": "Category Name"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "confirm": "Are you sure?"
+  }
+}
